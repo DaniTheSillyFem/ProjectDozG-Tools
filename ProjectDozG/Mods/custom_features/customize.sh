@@ -9,6 +9,7 @@ APPLY_CUSTOM_FEATURES() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods custom_features
 
 	local EXTRACTED_FIRM_DIR="$1"
 

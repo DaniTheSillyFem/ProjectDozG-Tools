@@ -9,6 +9,7 @@ PATCH_APK_SHARED_USER_ID_VERIFICATION() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRMWARE_DIRECTORY> <EXTRACTED_SERVICES_DIRECTORY>"
         return 1
     fi
+    SHOW_MODULE_PROP patches signature
 
     local EXTRACTED_FIRM_DIR="$1"
 	local services="$2"

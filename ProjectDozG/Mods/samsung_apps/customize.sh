@@ -9,6 +9,7 @@ ADD_SAMSUNG_OCR_APP() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods samsung_apps
 
     local EXTRACTED_FIRM_DIR="$1"
 
@@ -40,36 +41,19 @@ ADD_SAMSUNG_OCR_APP() {
 		return 1
     fi
 
-    if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/app/OCRDataProvider" ] && \
-        [ ! -f "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}.zip" ]; then
-
-		if curl -fsSL --connect-timeout 5 https://www.google.com >/dev/null; then
-            wget -q --no-check-certificate\
-                "https://github.com/SN-Abdullah-Al-Noman/Samsung_Special/releases/download/Android_${ANDROID_VERSION}/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}.zip" \
-                -O "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}.zip"
+    local SOURCE_DIR="${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}"
+    if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/app/OCRDataProvider" ]; then
+        if [ ! -d "$SOURCE_DIR" ]; then
+            echo "- Local source not found: $SOURCE_DIR (skipping OCR data provider)"
         else
-            echo "- No internet connection available. Unable to download: Samsung_OCRDataProvider_Android_${ANDROID_VERSION}.zip"
-            return 0
-        fi
-    fi
-
-    if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/app/OCRDataProvider" ] && \
-        [ -f "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}.zip" ]; then
-
-        if [ -f "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}.zip" ]; then
-            rm -rf "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}"
-            unzip -oq "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}.zip" \
-                -d "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}"
-
-            #============= OCR ==========#
             sed -i '/SEC_FLOATING_FEATURE_CAMERA_CONFIG_OCR_ENGINE_UNSUPPORT /d' "$TARGET_ROM_FLOATING_FEATURE"
             UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_CAMERA_CONFIG_STRIDE_OCR_VERSION" "V2"
-            cp -rfa "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_OCRDataProvider_Android_${ANDROID_VERSION}/." "${EXTRACTED_FIRM_DIR}/"
+            cp -rfa "$SOURCE_DIR/." "${EXTRACTED_FIRM_DIR}/"
 
             if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/app/OCRDataProvider" ]; then
                 cp -rfa "${QT_DIR}/ProjectDozG/Mods/Apps/OCR/." "${EXTRACTED_FIRM_DIR}/"
             fi
-		fi
+        fi
     fi
 
 	chmod -R u+rwX "$EXTRACTED_FIRM_DIR"
@@ -114,23 +98,11 @@ ADD_SAMSUNG_IMPORTANT_APPS() {
 		return 1
     fi
 
-    if [ ! -f "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_Important_Apps_Android_${ANDROID_VERSION}.zip" ]; then
-        if curl -fsSL --connect-timeout 5 https://www.google.com >/dev/null; then
-            wget -q --no-check-certificate\
-                "https://github.com/SN-Abdullah-Al-Noman/Samsung_Special/releases/download/Android_${ANDROID_VERSION}/Samsung_Important_Apps_Android_${ANDROID_VERSION}.zip" \
-               -O "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_Important_Apps_Android_${ANDROID_VERSION}.zip"
-        else
-            echo "No internet connection available. Unable to download: Samsung_Important_Apps_Android_${ANDROID_VERSION}.zip"
-            return 0
-        fi
-    fi
-
-    if [ -s "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_Important_Apps_Android_${ANDROID_VERSION}.zip" ]; then
-        rm -rf "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_Important_Apps_Android_${ANDROID_VERSION}"
-        unzip -o "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_Important_Apps_Android_${ANDROID_VERSION}.zip" \
-            -d "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_Important_Apps_Android_${ANDROID_VERSION}" >/dev/null 2>&1
-
-        cp -rfa "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_Important_Apps_Android_${ANDROID_VERSION}/." "${EXTRACTED_FIRM_DIR}/"
+    local SOURCE_DIR="${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_Important_Apps_Android_${ANDROID_VERSION}"
+    if [ ! -d "$SOURCE_DIR" ]; then
+        echo "- Local source not found: $SOURCE_DIR (skipping important apps)"
+    else
+        cp -rfa "$SOURCE_DIR/." "${EXTRACTED_FIRM_DIR}/"
     fi
 
 	chmod -R u+rwX "$EXTRACTED_FIRM_DIR"
@@ -175,48 +147,33 @@ ADD_SAMSUNG_FULL_PHOTOEDITOR_APP() {
 		return 1
     fi
 	
-	if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/priv-app/PhotoEditor_AIFull" ] && \
-        [ ! -f "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}.zip" ]; then
-
-        if curl -fsSL --connect-timeout 5 https://www.google.com >/dev/null; then
-            wget -q --no-check-certificate\
-                "https://github.com/SN-Abdullah-Al-Noman/Samsung_Special/releases/download/Android_${ANDROID_VERSION}/Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}.zip" \
-                -O "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}.zip"
+    local SOURCE_DIR="${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}"
+    if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/priv-app/PhotoEditor_AIFull" ]; then
+        if [ ! -d "$SOURCE_DIR" ]; then
+            echo "- Local source not found: $SOURCE_DIR (skipping AI photo editor)"
         else
-            echo "- No internet connection available. Unable to download: Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}.zip"
-            return 0
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/ailasso"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/ailassomatting"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/inpainting"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/objectremoval"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/reflectionremoval"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/shadowremoval"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/style_transfer"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app"/PhotoEditor_*
+
+            #========== GENAI ==========#
+            if [ -f "$TARGET_ROM_FLOATING_FEATURE" ]; then
+                UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_IMAGE_CLIPPER" "TRUE"
+                UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_OBJECT_ERASER" "TRUE"
+                UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_REFLECTION_ERASER" "TRUE"
+                UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_SHADOW_ERASER" "TRUE"
+                UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_SMART_LASSO" "TRUE"
+                UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_SPOT_FIXER" "TRUE"
+                UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_STYLE_TRANSFER" "TRUE"
+            fi
+
+            cp -rfa "$SOURCE_DIR/." "${EXTRACTED_FIRM_DIR}/"
         fi
-    fi
-
-    if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/priv-app/PhotoEditor_AIFull" ] && \
-        [ -f "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}.zip" ]; then
-
-        rm -rf "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}"
-
-        unzip -o "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}.zip" \
-            -d "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}" >/dev/null 2>&1
-
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/ailasso"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/ailassomatting"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/inpainting"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/objectremoval"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/reflectionremoval"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/shadowremoval"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/etc/style_transfer"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app"/PhotoEditor_*
-
-	    #========== GENAI ==========#
-		if [ -f "$TARGET_ROM_FLOATING_FEATURE" ]; then
-            UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_IMAGE_CLIPPER" "TRUE"
-            UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_OBJECT_ERASER" "TRUE"
-            UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_REFLECTION_ERASER" "TRUE"
-            UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_SHADOW_ERASER" "TRUE"
-            UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_SMART_LASSO" "TRUE"
-            UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_SPOT_FIXER" "TRUE"
-            UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_GENAI_SUPPORT_STYLE_TRANSFER" "TRUE"
-		fi
-
-        cp -rfa "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_PhotoEditor_AIFull_Android_${ANDROID_VERSION}/." "${EXTRACTED_FIRM_DIR}/"
     fi
 
     # Fix Samsung AI Photo Editor app Crash.

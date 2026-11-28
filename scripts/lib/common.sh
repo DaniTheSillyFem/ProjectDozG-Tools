@@ -35,6 +35,30 @@ chmod +x "$make_ext4fs"
 chmod +x "$extract_erofs"
 
 
+SHOW_MODULE_PROP() {
+    local CATEGORY="$1"
+    local MODULE_ID="$2"
+    local PROP_FILE="${QT_DIR}/ProjectDozG/${CATEGORY}/${MODULE_ID}/module.prop"
+    [ -f "$PROP_FILE" ] || return 0
+
+    local NAME AUTHORS
+    NAME="$(sed -n 's/^name=//p' "$PROP_FILE" | head -n 1)"
+    AUTHORS="$(sed -n 's/^author=//p' "$PROP_FILE" | head -n 1)"
+
+    local -a AUTHORS_LIST=()
+    local AUTHOR FORMATTED=""
+    IFS=',' read -ra AUTHORS_LIST <<< "$AUTHORS"
+    for AUTHOR in "${AUTHORS_LIST[@]}"; do
+        AUTHOR="$(echo "$AUTHOR" | tr -d '[:space:]')"
+        [ -n "$AUTHOR" ] || continue
+        [ -z "$FORMATTED" ] || FORMATTED+=", "
+        FORMATTED+="@${AUTHOR}"
+    done
+
+    echo "Processing \"${NAME:-$MODULE_ID}\" by ${FORMATTED:-unknown}"
+}
+
+
 REMOVE_LINE() {
     if [ "$#" -ne 2 ]; then
         echo -e "Usage: ${FUNCNAME[0]} <TARGET_LINE> <TARGET_FILE>"

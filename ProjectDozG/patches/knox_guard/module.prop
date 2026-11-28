@@ -1,4 +1,4 @@
 id=knox_guard
 name=Knox Guard patch
-author=salvogiangri, Dai-doz
+author=salvogiangri, Dai-doz, Ice'O Pry
 description=Disables Knox Guard and removes its system app.

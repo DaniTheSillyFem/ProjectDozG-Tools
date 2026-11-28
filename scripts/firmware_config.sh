@@ -252,18 +252,18 @@ FETCH_A127F_VENDOR_ODM() {
             ;;
     esac
 
-    local BASE="https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/${KERNEL}-vendor"
+    local SOURCE_DIR="${QT_DIR}/prebuilts/kernels/a12s/${KERNEL}"
 
     echo "Adding SM-A127F $KERNEL vendor and odm."
     mkdir -p "$OUT"
 
     for part in vendor odm; do
-        WGET_DOWNLOAD "${BASE}/${part}.img" "$OUT" || return 1
-
-        if [ ! -s "$OUT/${part}.img" ]; then
-            echo "- ${part}.img download is empty"
-            return 1
+        if [ ! -f "${SOURCE_DIR}/${part}.img" ]; then
+            echo "- Local image not found: ${SOURCE_DIR}/${part}.img (skipping)"
+            continue
         fi
+
+        cp -f "${SOURCE_DIR}/${part}.img" "$OUT/${part}.img"
 
         # BUILD_SUPER_IMG / lpmake needs raw images
         if [ "$(DETECT_FILESYSTEM "$OUT/${part}.img")" = "sparse" ]; then

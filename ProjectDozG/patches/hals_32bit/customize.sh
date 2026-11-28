@@ -12,6 +12,7 @@ PATCH_32BIT_HALS() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP patches hals_32bit
 
     local EXTRACTED_FIRM_DIR="$1"
     local SYS_PROP_FILE=""
@@ -42,8 +43,8 @@ PATCH_32BIT_HALS() {
             DEVICE_LABEL="S23 FE (r11sxxx)"
             ;;
         *)
-            echo -e "! Error: Unsupported or missing ro.build.version.sdk_full ('${SDK_FULL:-unset}')"
-            return 1
+            echo -e "- Unsupported or missing ro.build.version.sdk_full ('${SDK_FULL:-unset}'), skipping 32-bit HALs patch."
+            return 0
             ;;
     esac
 

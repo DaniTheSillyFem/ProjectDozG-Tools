@@ -7,6 +7,7 @@ APPLY_CUSTOM_FLOATING_FEATURE() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods floating_features
 
 	local EXTRACTED_FIRM_DIR="$1"
 
@@ -77,6 +78,7 @@ APPLY_STOCK_ROM_FLOATING_FEATURE() {
         echo -e "Usage: ${FUNCNAME[0]} <STOCK_ROM_FLOATING_FEATURE> <TARGET_ROM_FLOATING_FEATURE>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods floating_features
 
     local STOCK_ROM_FLOATING_FEATURE="$1"
 	local TARGET_ROM_FLOATING_FEATURE="$2"

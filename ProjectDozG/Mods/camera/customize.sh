@@ -51,45 +51,29 @@ FIX_CAMERA() {
         echo "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods camera
 
     local EXTRACTED_FIRM_DIR="$1"
     local BUILD_BRAND=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "Build.BRAND")
     local ANDROID_VERSION=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.system.build.version.release")
 
-    if [ "$STOCK_DEVICE_CHIPSET" = "MediaTek" ] && [ "$BUILD_BRAND" != "MTK" ]; then
+    if [ "$STOCK_DEVICE_CHIPSET" = "mssi" ] && [ "$BUILD_BRAND" != "MTK" ]; then
         echo "- Adding MediaTek camera related files."
 
-        if [ ! -f "${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}.zip" ]; then
-            if curl -fsSL --connect-timeout 5 https://www.google.com >/dev/null; then
-                if ! wget --no-check-certificate \
-                    "https://github.com/SN-Abdullah-Al-Noman/Samsung_Special/releases/download/Android_${ANDROID_VERSION}/MTK_Camera_Files_Android_${ANDROID_VERSION}.zip" \
-                    -O "${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}.zip"; then
-                    echo "Unable to download MTK_Camera_Files_Android_${ANDROID_VERSION}.zip. Skipping adding camera files."
-                    return 0
-				fi
-            else
-                echo "No internet connection available. Unable to download MTK_Camera_Files_Android_${ANDROID_VERSION}.zip."
-                return 0
-            fi
+        local SOURCE_DIR="${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}"
+        if [ ! -d "$SOURCE_DIR" ]; then
+            echo "- Local source not found: $SOURCE_DIR (skipping MediaTek camera files)"
+            return 0
         fi
 
-        if [ -s "${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}.zip" ]; then
-            rm -rf "${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}"
-			REMOVE_CAMERA_FILES "$EXTRACTED_FIRM_DIR"
+        REMOVE_CAMERA_FILES "$EXTRACTED_FIRM_DIR"
 
-            unzip -o \
-                "${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}.zip" \
-                -d "${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}" \
-                >/dev/null 2>&1
+        local FIRST_CAM_LINE="$(grep -n '^    <SEC_FLOATING_FEATURE_CAMERA' "${EXTRACTED_FIRM_DIR}/system/system/etc/floating_feature.xml" | head -n 1 | cut -d: -f1)"
+        sed -i '/^    <SEC_FLOATING_FEATURE_CAMERA/d' "${EXTRACTED_FIRM_DIR}/system/system/etc/floating_feature.xml"
+        sed -i "$((FIRST_CAM_LINE-1))r ${SOURCE_DIR}/system/etc/floating_feature.xml" "${EXTRACTED_FIRM_DIR}/system/system/etc/floating_feature.xml"
 
-            local FIRST_CAM_LINE="$(grep -n '^    <SEC_FLOATING_FEATURE_CAMERA' "${EXTRACTED_FIRM_DIR}/system/system/etc/floating_feature.xml" | head -n 1 | cut -d: -f1)"
-            sed -i '/^    <SEC_FLOATING_FEATURE_CAMERA/d' "${EXTRACTED_FIRM_DIR}/system/system/etc/floating_feature.xml"
-            sed -i "$((FIRST_CAM_LINE-1))r ${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}/system/etc/floating_feature.xml" "${EXTRACTED_FIRM_DIR}/system/system/etc/floating_feature.xml"
-			rm -rf "${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}/system/etc/floating_feature.xml"
-
-            echo "- Copying A34 MediaTek camera related files."
-            cp -rfa "${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}/system/." "${EXTRACTED_FIRM_DIR}/system/system"
-        fi
+        echo "- Copying A34 MediaTek camera related files."
+        cp -rfa "${SOURCE_DIR}/system/." "${EXTRACTED_FIRM_DIR}/system/system"
     fi
 }
 

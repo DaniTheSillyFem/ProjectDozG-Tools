@@ -9,6 +9,7 @@ PATCH_SECURE_FOLDER() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRMWARE_DIRECTORY> <EXTRACTED_SERVICES_DIRECTORY>"
         return 1
     fi
+    SHOW_MODULE_PROP patches secure_folder
 
 	# https://forum.xda-developers.com/t/mods-samsung-not-android-mods-collection-exynos.3772017/post-86770885
 	local REPLACE_BODY_1='

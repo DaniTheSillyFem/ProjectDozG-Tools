@@ -9,6 +9,7 @@ PATCH_SSRM() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_SSRM_DIRECTORY>"
         return 1
     fi
+    SHOW_MODULE_PROP patches ssrm
 
     local SSRM_DIR="$1"
     local FILE="$SSRM_DIR/smali/com/android/server/ssrm/Feature.smali"

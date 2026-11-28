@@ -7,6 +7,7 @@ UPDATE_SDHMS() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIRECTORY>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods sdhms
 
     local EXTRACTED_FIRM_DIR="$1"
 

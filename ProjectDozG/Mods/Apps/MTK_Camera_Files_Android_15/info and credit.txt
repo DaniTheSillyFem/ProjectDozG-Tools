@@ -1,0 +1,17 @@
+Credits: @ISHIHARAAPCOFFICIAL for helping identify the camera-related files.
+
+Do not use the provided "floating_feature.xml" directly in your port ROM. It contains only camera-related floating feature entries.
+
+Files were extracted from SM-A346E_BKD_A346EXXSADYG1
+
+Note:
+Before applying these files, remove the following from your ROM:
+
+- "cameradata"
+- Camera-related files in "priv-app"
+- Camera-related libraries
+- Any camera-related entries from your existing "floating_feature.xml"
+
+Only remove lines that start with:
+
+<SEC_FLOATING_FEATURE_CAMERA

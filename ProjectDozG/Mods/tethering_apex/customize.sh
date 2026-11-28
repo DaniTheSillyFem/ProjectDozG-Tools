@@ -7,6 +7,7 @@ APPLY_TETHERING_APEX() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods tethering_apex
 
     local EXTRACTED_FIRM_DIR="$1"
 

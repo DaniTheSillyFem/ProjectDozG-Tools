@@ -9,6 +9,7 @@ FIX_VNDK() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIRECTORY>"
         return 1
     fi
+    SHOW_MODULE_PROP patches vndk
 
     local EXTRACTED_FIRM_DIR="$1"
     local TARGET_ROM_SYSTEM_EXT_DIR="$(GET_SYSTEM_EXT_DIR "$EXTRACTED_FIRM_DIR")"

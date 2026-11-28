@@ -9,6 +9,7 @@ PATCH_KNOX_GUARD() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_SERVICES_DIRECTORY>"
         return 1
     fi
+    SHOW_MODULE_PROP patches knox_guard
 
     local SERVICES_DIR="$1"
     local METHOD_NAME_1=".method public constructor <init>(Landroid/content/Context;)V"

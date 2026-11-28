@@ -9,6 +9,7 @@ APPLY_JDM_SPECIAL() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods jdm
 
 	echo -e "Applying JDM device feature."
 
@@ -17,24 +18,13 @@ APPLY_JDM_SPECIAL() {
 
 	rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app/SamsungCamera"
 
-	if [ ! -f "${QT_DIR}/ProjectDozG/Mods/Apps/JDM_Camera_Files_Android_${ANDROID_VERSION}.zip" ]; then
-		if curl -fsSL --connect-timeout 5 https://www.google.com >/dev/null; then
-            wget -q --no-check-certificate\
-                "https://github.com/SN-Abdullah-Al-Noman/Samsung_Special/releases/download/Android_${ANDROID_VERSION}/JDM_Camera_Files_Android_${ANDROID_VERSION}.zip" \
-                -O "${QT_DIR}/ProjectDozG/Mods/Apps/JDM_Camera_Files_Android_${ANDROID_VERSION}.zip"
-        else
-            echo "- No internet connection available. Unable to download: Samsung_OCRDataProvider_Android_${ANDROID_VERSION}.zip"
-            return 0
-        fi
+    local SOURCE_DIR="${QT_DIR}/ProjectDozG/Mods/Apps/JDM_Camera_Files_Android_${ANDROID_VERSION}"
+    if [ ! -d "$SOURCE_DIR" ]; then
+        echo "- Local source not found: $SOURCE_DIR (skipping JDM camera files)"
+        return 0
     fi
 
-    if [ -f "${QT_DIR}/ProjectDozG/Mods/Apps/JDM_Camera_Files_Android_${ANDROID_VERSION}.zip" ]; then
-        rm -rf "${QT_DIR}/ProjectDozG/Mods/Apps/JDM_Camera_Files_Android_${ANDROID_VERSION}"
-        unzip -o "${QT_DIR}/ProjectDozG/Mods/Apps/JDM_Camera_Files_Android_${ANDROID_VERSION}.zip" \
-            -d "${QT_DIR}/ProjectDozG/Mods/Apps/JDM_Camera_Files_Android_${ANDROID_VERSION}" >/dev/null 2>&1
-
-        cp -rfa "${QT_DIR}/ProjectDozG/Mods/Apps/JDM_Camera_Files_Android_${ANDROID_VERSION}/." "${EXTRACTED_FIRM_DIR}/"
-    fi
+    cp -rfa "$SOURCE_DIR/." "${EXTRACTED_FIRM_DIR}/"
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then

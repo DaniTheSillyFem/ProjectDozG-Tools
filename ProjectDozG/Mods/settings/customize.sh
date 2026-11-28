@@ -11,6 +11,7 @@ PATCH_SEC_SETTINGS() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods settings
 
     local EXTRACTED_FIRM_DIR="$1"
     local SDK_FULL

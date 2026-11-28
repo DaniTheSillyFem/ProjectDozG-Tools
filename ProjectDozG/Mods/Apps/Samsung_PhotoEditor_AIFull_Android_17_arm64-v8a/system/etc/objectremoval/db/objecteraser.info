@@ -1,0 +1,11 @@
+{
+  "version": "6.3",
+  "framework": "tflite",
+  "precision": "float16",
+  "runtime": "gpu",
+  "org_model_name": "object_eraser_251209",
+  "model_name": "12-12_PhotoEditor_ObjectEraser_v6.2",
+  "model_path": [
+    "/system/etc/objectremoval/db/objecteraser.tflite"
+  ]
+}

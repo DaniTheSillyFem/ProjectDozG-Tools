@@ -9,6 +9,7 @@ ADD_CHINA_SMART_MANAGER() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods china_smart_manager
 
     local EXTRACTED_FIRM_DIR="$1"
 
@@ -42,37 +43,23 @@ ADD_CHINA_SMART_MANAGER() {
     fi
 
     # ================= SMART MANAGER =================
-	if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/priv-app/SmartManagerCN" ] && \
-        [ ! -f "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_SmartManagerCN_Android_${ANDROID_VERSION}.zip" ]; then
-
-        if curl -fsSL --connect-timeout 5 https://www.google.com >/dev/null; then
-            wget -q --no-check-certificate\
-                "https://github.com/SN-Abdullah-Al-Noman/Samsung_Special/releases/download/Android_${ANDROID_VERSION}/Samsung_SmartManagerCN_Android_${ANDROID_VERSION}.zip" \
-                -O "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_SmartManagerCN_Android_${ANDROID_VERSION}.zip"
+    local SOURCE_DIR="${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_SmartManagerCN_Android_${ANDROID_VERSION}"
+    if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/priv-app/SmartManagerCN" ]; then
+        if [ ! -d "$SOURCE_DIR" ]; then
+            echo "- Local source not found: $SOURCE_DIR (skipping China Smart Manager)"
         else
-            echo "- No internet connection available. Unable to download: Samsung_SmartManagerCN_Android_${ANDROID_VERSION}.zip"
-            return 0
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/app/AppLock"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app/AppLock"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app/Firewall"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app/SmartManager_v5"
+            rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app/SmartManagerCN"
+
+            cp -rfa "$SOURCE_DIR/." "${EXTRACTED_FIRM_DIR}/"
+
+            UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" \
+                "SEC_FLOATING_FEATURE_SMARTMANAGER_CONFIG_PACKAGE_NAME" \
+                "com.samsung.android.sm_cn"
         fi
-    fi
-
-    if [ ! -d "${EXTRACTED_FIRM_DIR}/system/system/priv-app/SmartManagerCN" ] && \
-        [ -f "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_SmartManagerCN_Android_${ANDROID_VERSION}.zip" ]; then
-
-        rm -rf "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_SmartManagerCN_Android_${ANDROID_VERSION}"
-        unzip -o "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_SmartManagerCN_Android_${ANDROID_VERSION}.zip" \
-            -d "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_SmartManagerCN_Android_${ANDROID_VERSION}" >/dev/null 2>&1
-
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/app/AppLock"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app/AppLock"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app/Firewall"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app/SmartManager_v5"
-        rm -rf "${EXTRACTED_FIRM_DIR}/system/system/priv-app/SmartManagerCN"
-
-        cp -rfa "${QT_DIR}/ProjectDozG/Mods/Apps/Samsung_SmartManagerCN_Android_${ANDROID_VERSION}/." "${EXTRACTED_FIRM_DIR}/"
-
-        UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" \
-            "SEC_FLOATING_FEATURE_SMARTMANAGER_CONFIG_PACKAGE_NAME" \
-            "com.samsung.android.sm_cn"
     fi
 
     chmod -R u+rwX "$EXTRACTED_FIRM_DIR"

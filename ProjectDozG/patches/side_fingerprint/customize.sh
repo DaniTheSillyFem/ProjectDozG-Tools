@@ -96,6 +96,7 @@ PATCH_SIDE_FINGERPRINT() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP patches side_fingerprint
 
     local EXTRACTED_FIRM_DIR="$1"
     local PATCH_DIR="${QT_DIR}/ProjectDozG/patches/side_fingerprint/fingerprint"

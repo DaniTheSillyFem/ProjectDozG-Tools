@@ -8,6 +8,7 @@ PATCH_BT_LIB() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIRECTORY> <WORK_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP patches bluetooth
 
     local EXTRACTED_FIRM_DIR="$1"
     local WORK_DIR="$2"

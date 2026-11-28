@@ -9,6 +9,7 @@ PATCH_PRIVATE_SHARE() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_SERVICES_DIRECTORY>"
         return 1
     fi
+    SHOW_MODULE_PROP patches private_share
 
     echo -e "Patching private share."
 	# https://forum.xda-developers.com/t/mods-samsung-not-android-mods-collection-exynos.3772017/post-86805769
