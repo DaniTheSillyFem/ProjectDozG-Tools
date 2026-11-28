@@ -3,12 +3,12 @@ name: ProjectDozG Tools
 on:
   workflow_dispatch:
     inputs:
-      
       STOCK_DEVICE:
         description: "Select Stock Device"
         required: true
         type: choice
         options:
+          - SM-A045F
           - SM-A055F
           - SM-N985F
           - SM-A065F
